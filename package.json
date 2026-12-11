@@ -1,0 +1,72 @@
+{
+  "name": "yolopc-manager",
+  "version": "1.0.0",
+  "author": "YoLoPC",
+  "description": "YoLoPC Manager — Desktop Storage Analyzer, Junk Cleaner, App Uninstaller, Duplicate Finder & System Optimizer for Windows",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && electron . --dev",
+    "dev": "concurrently -k \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "build": "vite build",
+    "start": "electron .",
+    "pack:exe": "npm run build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.yolopc.manager",
+    "productName": "YoLoPC Manager",
+    "copyright": "Copyright © 2026 YoLoPC",
+    "asar": false,
+    "compression": "normal",
+    "directories": {
+      "output": "installer",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YoLoPC Manager",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  }
+}
